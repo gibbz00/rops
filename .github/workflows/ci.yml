@@ -135,3 +135,22 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: lcov.info
           fail_ci_if_error: true
+  wasm_build:
+    name: WebAssembly build
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: '-D warnings'
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          targets: wasm32-unknown-unknown
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm32-unknown-unknown
+      - name: Check WebAssembly build
+        run: cargo check --locked -p rops --lib --target wasm32-unknown-unknown --no-default-features --features age,yaml,json,toml,aes-gcm,sha2

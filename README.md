@@ -11,3 +11,8 @@ SOPS: Secrets OPerationS is a secrets manager and editor for encrypted files of 
 `rops` is an attempt at writing the SOPS in Rust, offering both a CLI and library crate. Currently supporting YAML, JSON, TOML with integrations against Age and AWS KMS.
 
 Check out the [`rops` book](https://gibbz00.github.io/rops/) for a demo and further information on how to get started.
+
+## WebAssembly
+
+For `wasm32-unknown-unknown`, disable the library's default features and enable only what you need from
+`age`, `yaml`, `json`, `toml`, `aes-gcm`, and `sha2`. The `aws-kms` feature is not supported on this target.
